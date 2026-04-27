@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Career Predictor - Input</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            overflow-x: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Moving Space Background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 200%; height: 200%;
+            background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+            animation: move-stars 100s linear infinite;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        @keyframes move-stars {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-50%, -50%); }
+        }
+
+        nav { background: rgba(26, 115, 232, 0.9); width: 100%; padding: 15px 0; text-align: center; backdrop-filter: blur(5px); }
+        nav a { color: white; margin: 0 20px; text-decoration: none; font-weight: bold; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            margin-top: 50px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        h2 { color: #1a73e8; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #dadce0; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 14px; background: #1a73e8; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #1765cc; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/predict">Predict Career</a>
+    </nav>
+    <div class="card">
+        <h2>Career Path Predictor</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="interest" placeholder="Interest (e.g. Coding)" required>
+            <input type="text" name="skills" placeholder="Skills (e.g. Python)" required>
+            <input type="number" name="performance" placeholder="Academic Score (0-100)" required>
+            <button type="submit">Predict Career Path</button>
+        </form>
+    </div>
+</body>
+</html>
